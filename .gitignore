@@ -1,0 +1,19 @@
+# data (recreate with prep_data.py)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+tests/out*/
+tests/fake_games.csv
+
+# secrets
+.env
+*.key
+.claude/settings.local.json
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+.DS_Store
