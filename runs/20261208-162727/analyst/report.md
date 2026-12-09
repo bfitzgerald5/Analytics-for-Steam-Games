@@ -1,0 +1,17 @@
+Six insights from 11,055 games (53% well-received overall). The launch-time features below are associations, not causal effects.
+
+1. **Massively multiplayer games are rarely well received.** Only 20% reach 80% positive, versus 54% of other games (n=316).
+2. **Games with in-app purchases are much less likely to be well received.** 25% versus 54% (n=361).
+3. **Single-player games are well received more often.** 54% versus 37% for games without the single-player category (n=10,456).
+4. **Games released in 2023 or later are well received more often.** 67% versus 49% for earlier releases (n=2,817). This may be partly a timing artifact: `well_received` is measured at scrape time, and recent games have had less time to collect reviews, so treat this one with caution.
+5. **Games that support full controllers are well received more often.** 63.5% versus 49% (n=3,195). Related accessibility and polish flags (captions, camera comfort, custom volume, stereo sound) show the same direction, and games with three or more of them reach 74% (n=318), but that count can't be written as a single condition.
+6. **Mid-priced games (above $2.99 up to $14.99) do better than free games and cheap games.** 60.5% versus 48% (n=4,633).
+
+Notes:
+- `n_movies` is zero for every game, so I excluded it. `n_reviews` is excluded as outcome-related.
+- I scanned about 100 single-condition groups and picked these six for size and effect; the write-up does not correct for multiple comparisons.
+- The analysis scripts and outputs are in this directory: `analysis.py`, `explore2.py`, `verify_insights.py`, `spec.json`, and `insights.json`.
+
+```json
+{"insights": [{"statement": "Massively multiplayer games are rarely well received: about 20% reach an 80% positive rating, versus about 54% of other games.", "group": [["genre_massively_multiplayer", "==", 1]], "rate_in_group": 0.203, "rate_elsewhere": 0.544, "n_in_group": 316}, {"statement": "Games that list in-app purchases are much less likely to be well received (about 25%, versus about 54% of other games).", "group": [["cat_in_app_purchases", "==", 1]], "rate_in_group": 0.247, "rate_elsewhere": 0.543, "n_in_group": 361}, {"statement": "Single-player games are well received more often (about 54%, versus about 37% for games without the single-player category).", "group": [["cat_single_player", "==", 1]], "rate_in_group": 0.543, "rate_elsewhere": 0.374, "n_in_group": 10456}, {"statement": "Games released in 2023 or later are well received about 67% of the time, versus about 49% for earlier releases.", "group": [["release_year", ">=", 2023]], "rate_in_group": 0.674, "rate_elsewhere": 0.486, "n_in_group": 2817}, {"statement": "Games that support full controllers are well received about 63.5% of the time, versus about 49% of games without that support.", "group": [["cat_full_controller_support", "==", 1]], "rate_in_group": 0.635, "rate_elsewhere": 0.493, "n_in_group": 3195}, {"statement": "Games priced above $2.99 and up to $14.99 are well received about 60.5% of the time, versus about 48% for free games and games at or below $2.99.", "group": [["price", ">", 2.99], ["price", "<=", 14.99]], "rate_in_group": 0.605, "rate_elsewhere": 0.482, "n_in_group": 4633}]}
+```

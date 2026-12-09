@@ -1,0 +1,10 @@
+run,#,insight,n (A),part A,part B,holdout,gap (holdout),holds up,fresh,same
+20261207-194711,1,Massively multiplayer games are well-received ,316,20% vs 54%,20% vs 54%,21% vs 54%,-33.9%,yes,keep,keep
+20261207-194711,2,Games with in-app purchases are well-received ,361,25% vs 54%,29% vs 54%,28% vs 54%,-25.9%,yes,keep,keep
+20261207-194711,3,Games released on two or more platforms are we,3187,63% vs 50%,62% vs 50%,61% vs 51%,+10.1%,yes,keep,keep
+20261207-194711,4,Games with full controller support are well-re,3195,64% vs 49%,63% vs 49%,64% vs 49%,+14.6%,yes,keep,keep
+20261207-194711,5,Games that list Steam Cloud are well-received ,4171,64% vs 47%,63% vs 47%,64% vs 47%,+17.4%,yes,keep,keep
+20261207-194711,6,Paid games priced from $5 up to (not including,2007,63% vs 51%,60% vs 52%,60% vs 52%,+7.3%,yes,revise,revise
+20261207-194711,7,Paid games priced under $1 are well-received l,1848,40% vs 56%,41% vs 56%,41% vs 56%,-15.1%,yes,keep,keep
+20261207-194711,6r-fresh,Paid games priced from $5 up to (not including,2007,63% vs 51%,60% vs 52%,60% vs 52%,+7.3%,yes,(revised),
+20261207-194711,6r-same,Paid games priced from $5 up to (not including,2807,62% vs 50%,60% vs 51%,60% vs 51%,+8.5%,yes,,(revised)
