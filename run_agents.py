@@ -3,6 +3,7 @@ Run the analyst and the auditor (Mac, Windows or Linux):
 
     python run_agents.py                  # analyst, then both auditor conditions
     python run_agents.py --auditor fresh  # only the fresh-data auditor
+    python run_agents.py --sample 1500    # small-data condition: 1,500 games per agent
 
 Our change to the demo: the auditor checks the analyst's insights on FRESH data.
 explore.csv is split 50/50 (seed 42) into part A and part B:
@@ -19,6 +20,12 @@ files it needs. Results land in runs/<timestamp>/<role>/:
     session_log.jsonl, report.md (its answer), code.md (what it ran)
 
 Run this from a regular terminal, not one inside VS Code.
+
+Small-data condition (--sample N): the analyst gets N games drawn from part A and
+the fresh auditor N games from part B (seed 42, so the same games every run).
+holdout.csv stays full size. With ~11,000 games per part nearly every gap an agent
+notices is real; with N ~ 1,500 chance patterns appear, as in the demo's 1,500 songs.
+Each run's settings are saved to runs/<timestamp>/settings.json.
 
 Settings (environment variables):
     MODEL   default claude-haiku-5-5 (cheap)
@@ -55,19 +62,23 @@ DATA_NOTES = {
 }
 
 
-def explore_parts():
-    """Split explore.csv 50/50 into part A (analyst) and part B (fresh auditor)."""
+def explore_parts(sample=None):
+    """Split explore.csv 50/50 into part A (analyst) and part B (fresh auditor).
+    With `sample`, keep only that many games of each part (seed 42)."""
     explore = PROCESSED / "explore.csv"
     if not explore.exists():
         sys.exit("No data/processed/explore.csv. Run prep_data.py first.")
     df = pd.read_csv(explore)
     a = df.sample(frac=0.5, random_state=SPLIT_SEED)
     b = df.drop(a.index)
+    if sample:
+        a = a.sample(n=min(sample, len(a)), random_state=SPLIT_SEED)
+        b = b.sample(n=min(sample, len(b)), random_state=SPLIT_SEED)
     return a.reset_index(drop=True), b.reset_index(drop=True)
 
 
-def write_parts():
-    a, b = explore_parts()
+def write_parts(sample=None):
+    a, b = explore_parts(sample)
     paths = PROCESSED / "explore_a.csv", PROCESSED / "explore_b.csv"
     a.to_csv(paths[0], index=False)
     b.to_csv(paths[1], index=False)
@@ -138,15 +149,21 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--auditor", choices=["both", "fresh", "same"], default="both",
                     help="which auditor condition(s) to run (default both)")
+    ap.add_argument("--sample", type=int, default=None,
+                    help="games per agent (small-data condition); default: all of each part")
     args = ap.parse_args()
 
     claude = shutil.which("claude")
     if not claude:
         sys.exit("Can't find the `claude` command. Install Claude Code and log in first.")
 
-    part_a, part_b = write_parts()
+    part_a, part_b = write_parts(args.sample)
     dictionary = PROCESSED / "data_dictionary.md"
     out = HERE / "runs" / datetime.now().strftime("%Y%m%d-%H%M%S")
+    out.mkdir(parents=True)
+    (out / "settings.json").write_text(json.dumps(
+        {"model": MODEL, "budget_usd": float(BUDGET), "sample": args.sample,
+         "split_seed": SPLIT_SEED, "auditor": args.auditor}, indent=2), encoding="utf-8")
 
     analyst_prompt = (HERE / "prompts" / "analyst.md").read_text(encoding="utf-8")
     run_agent(claude, "analyst", analyst_prompt,

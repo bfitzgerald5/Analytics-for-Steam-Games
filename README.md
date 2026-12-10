@@ -13,7 +13,7 @@ prompts/              Agent prompts (analyst.md, auditor.md)
 runs/                 Every saved agent run
 data/raw/             Raw download (not committed)
 data/processed/       explore.csv, holdout.csv, data_dictionary.md, prep_report.json (not committed; recreate with prep_data.py)
-developer_logs/       Exported Claude Code sessions (/export). Scrub keys and personal info first.
+developer_logs/       Exported Claude Code sessions that shaped the project (personal paths and emails scrubbed)
 tests/                Fake raw file to test prep_data.py without the download
 ```
 
@@ -55,6 +55,16 @@ python evaluate.py            # re-score every run in runs/, plus a pooled summa
 
 Defaults: `claude-haiku-5-5`, $0.30 cap per agent. A stronger model: `MODEL=claude-sonnet-5-5 BUDGET=1 python run_agents.py`.
 Run it several times (5+): one run gives only 5-8 insights, too few to compare the auditors.
+
+**Two data conditions.** Our first 3 runs gave each agent its full part (~11,000 games). Every insight held up, so the auditors had nothing to catch. For the small-data condition each agent gets 1,500 games, like the demo's 1,500 songs, where chance patterns are much more likely:
+
+```
+python run_agents.py --sample 1500    # analyst: 1,500 games of part A; fresh auditor: 1,500 of part B (seed 42)
+```
+
+The holdout stays full size. Each run's settings (model, budget, sample) are saved to `runs/<timestamp>/settings.json`; runs without one are full-data runs. `evaluate.py` reports the two conditions separately.
+
+`python evaluate.py` (with no arguments) also prints a per-run summary of before (analyst + same-data auditor) vs after (analyst + fresh-data auditor): insights per run, share that hold up, cost and minutes. It saves `runs/run_summary.csv` and `runs/cost_log.csv`, the cost log in our write-up's appendix (one line per agent session, from each `session_log.jsonl`).
 
 ## Data preparation decisions
 

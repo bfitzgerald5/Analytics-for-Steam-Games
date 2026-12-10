@@ -1,0 +1,17 @@
+run,condition,#,insight,n (A),part A,part B,holdout,gap (holdout),holds up,fresh,same
+20261209-175935,full data,1,Massively multiplayer games are well-received ,316,20% vs 54%,20% vs 54%,21% vs 54%,-33.9%,yes,keep,keep
+20261209-175935,full data,2,Games that list in-app purchases are well-rece,361,25% vs 54%,29% vs 54%,28% vs 54%,-25.9%,yes,revise,keep
+20261209-175935,full data,3,Games with custom volume controls are well-rec,364,74% vs 53%,73% vs 53%,73% vs 53%,+20.5%,yes,keep,revise
+20261209-175935,full data,4,Games that support Steam Cloud are well-receiv,4171,64% vs 47%,63% vs 47%,64% vs 47%,+17.4%,yes,keep,revise
+20261209-175935,full data,5,Games available on Linux are well-received 63%,1873,63% vs 51%,62% vs 51%,61% vs 52%,+9.2%,yes,revise,revise
+20261209-175935,full data,6,Games priced from $5 to $10 inclusive are well,2009,63% vs 51%,60% vs 52%,60% vs 52%,+7.4%,yes,revise,revise
+20261209-175935,full data,7,Games released in 2020 or later are well-recei,5935,62% vs 43%,61% vs 44%,62% vs 44%,+18.4%,yes,revise,revise
+20261209-175935,full data,2r-fresh,Games that list in-app purchases are well-rece,361,25% vs 54%,29% vs 54%,28% vs 54%,-25.9%,yes,(revised),
+20261209-175935,full data,5r-fresh,Games available on two or more platforms are w,3187,63% vs 50%,62% vs 50%,61% vs 51%,+10.1%,yes,(revised),
+20261209-175935,full data,6r-fresh,Games priced at $2 or more are well-received 5,6417,59% vs 46%,59% vs 46%,59% vs 46%,+12.9%,yes,(revised),
+20261209-175935,full data,7r-fresh,Games released in 2020 or later are well-recei,5935,62% vs 43%,61% vs 44%,62% vs 44%,+18.4%,yes,(revised),
+20261209-175935,full data,3r-same,"Among games released in 2020 or later, those w",276,79% vs 53%,76% vs 53%,76% vs 53%,+23.4%,yes,,(revised)
+20261209-175935,full data,4r-same,"Among games released in 2020 or later, those t",2421,71% vs 49%,68% vs 49%,70% vs 49%,+21.4%,yes,,(revised)
+20261209-175935,full data,5r-same,Games on two or more platforms are well-receiv,3187,63% vs 50%,62% vs 50%,61% vs 51%,+10.1%,yes,,(revised)
+20261209-175935,full data,6r-same,"Among games released in 2020 or later, games p",1285,69% vs 51%,64% vs 52%,65% vs 52%,+12.8%,yes,,(revised)
+20261209-175935,full data,7r-same,Games released in 2020 or later are well-recei,5935,62% vs 43%,61% vs 44%,62% vs 44%,+18.4%,yes,,(revised)

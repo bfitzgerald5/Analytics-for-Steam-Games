@@ -1,0 +1,9 @@
+run,condition,#,insight,n (A),part A,part B,holdout,gap (holdout),holds up,fresh,same
+20261209-190934,1500 games,1,Games with Steam Cloud that cost more than $0.,446,70% vs 47%,67% vs 48%,66% vs 48%,+18.5%,yes,revise,keep
+20261209-190934,1500 games,2,Games with full controller support are well re,429,62% vs 50%,64% vs 50%,64% vs 49%,+14.6%,yes,keep,keep
+20261209-190934,1500 games,3,Games on two or more platforms are well receiv,419,63% vs 50%,62% vs 51%,61% vs 51%,+10.1%,yes,keep,keep
+20261209-190934,1500 games,4,Free games are well received less often than p,203,43% vs 56%,46% vs 55%,46% vs 55%,-8.6%,yes,drop,drop
+20261209-190934,1500 games,5,Massively multiplayer games are rarely well re,45,20% vs 55%,25% vs 55%,21% vs 54%,-33.9%,yes,revise,keep
+20261209-190934,1500 games,6,Games released in 2021 or later are well recei,668,66% vs 44%,66% vs 44%,64% vs 46%,+18.0%,yes,drop,keep
+20261209-190934,1500 games,1r-fresh,Paid games with Steam Cloud are well received ,446,70% vs 47%,67% vs 48%,66% vs 48%,+18.5%,yes,(revised),
+20261209-190934,1500 games,5r-fresh,Massively multiplayer games are well received ,45,20% vs 55%,25% vs 55%,21% vs 54%,-33.9%,yes,(revised),

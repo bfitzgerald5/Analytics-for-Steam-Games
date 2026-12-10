@@ -1,0 +1,8 @@
+run,condition,#,insight,n (A),part A,part B,holdout,gap (holdout),holds up,fresh,same
+20261209-190217,1500 games,1,Games priced above $3.99 up to $8.49 are well-,298,64% vs 51%,61% vs 52%,61% vs 52%,+9.3%,yes,revise,keep
+20261209-190217,1500 games,2,Free-to-play-priced games (is_free = 1) are we,203,43% vs 56%,46% vs 55%,46% vs 55%,-8.6%,yes,drop,drop
+20261209-190217,1500 games,3,Games that list Steam Cloud support are well-r,546,65% vs 47%,65% vs 47%,64% vs 47%,+17.4%,yes,keep,keep
+20261209-190217,1500 games,4,Games with zero Steam achievements are well-re,476,45% vs 58%,42% vs 59%,44% vs 58%,-14.1%,yes,keep,keep
+20261209-190217,1500 games,5,Games released in 2021 or later are well-recei,668,66% vs 44%,66% vs 44%,64% vs 46%,+18.0%,yes,drop,keep
+20261209-190217,1500 games,6,Massively multiplayer games (genre_massively_m,45,20% vs 55%,25% vs 55%,21% vs 54%,-33.9%,yes,keep,keep
+20261209-190217,1500 games,1r-fresh,Games priced above $3.99 are well-received mor,597,61% vs 49%,60% vs 50%,59% vs 50%,+8.6%,yes,(revised),

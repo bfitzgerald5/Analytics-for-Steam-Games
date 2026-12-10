@@ -25,6 +25,17 @@ holdout, but a studio can't know them at launch.
 The question: do the insights an auditor keeps hold up on the holdout more often
 than the analyst's full list, and does the fresh-data auditor do better than the
 same-data one? Each run's rows are also saved to runs/<timestamp>/evaluation.csv.
+
+At the end it prints a per-run summary of before (analyst + same-data auditor, the
+demo's setup) vs after (analyst + fresh-data auditor, our change): insights passed
+on per run, how many hold up, and dollar cost and minutes (analyst + that auditor,
+from each session_log.jsonl). Scoring every run also saves runs/run_summary.csv and
+runs/cost_log.csv (one line per agent session, for the write-up's cost appendix).
+
+Runs are grouped by data condition, read from runs/<timestamp>/settings.json:
+"full data" (each agent sees all ~11,000 games of its part; runs without a
+settings.json or sample) or "N games" (python run_agents.py --sample N).
+part A / part B are always the games those agents actually saw.
 """
 
 import json
@@ -105,9 +116,19 @@ def check(insight, data):
                         else "yes" if holds_up(nh, ph, mh, qh, sign) else "no"}
 
 
+def run_sample(folder):
+    """Games per agent for this run (None = full parts), from settings.json."""
+    path = folder / "settings.json"
+    return json.loads(path.read_text(encoding="utf-8")).get("sample") if path.exists() else None
+
+
+def condition(sample):
+    return f"{sample} games" if sample else "full data"
+
+
 def score_run(folder, data):
     analyst = last_json(folder / "analyst" / "report.md").get("insights", [])
-    print(f"=== {folder.name}")
+    print(f"=== {folder.name}  ({condition(run_sample(folder))})")
     if not analyst:
         print("No insights found in analyst/report.md.\n")
         return []
@@ -121,7 +142,8 @@ def score_run(folder, data):
 
     rows = []
     for k, ins in enumerate(analyst, 1):
-        row = {"run": folder.name, "#": str(k), **check(ins, data)}
+        row = {"run": folder.name, "condition": condition(run_sample(folder)), "#": str(k),
+               **check(ins, data)}
         for cond in CONDITIONS:
             row[cond] = audits[cond][0].get(k, "-") if cond in audits else "-"
         rows.append(row)
@@ -129,10 +151,11 @@ def score_run(folder, data):
         verdicts, revised = audits[cond]
         for k in range(1, len(analyst) + 1):
             if verdicts.get(k) == "revise" and k in revised:
-                rows.append({"run": folder.name, "#": f"{k}r-{cond}", **check(revised[k], data),
+                rows.append({"run": folder.name, "condition": condition(run_sample(folder)),
+                             "#": f"{k}r-{cond}", **check(revised[k], data),
                              **{c: ("(revised)" if c == cond else "") for c in CONDITIONS}})
 
-    table = pd.DataFrame(rows).drop(columns="run").astype(object).fillna("")
+    table = pd.DataFrame(rows).drop(columns=["run", "condition"]).astype(object).fillna("")
     print(table.to_string(index=False))
     pd.DataFrame(rows).to_csv(folder / "evaluation.csv", index=False)
     print()
@@ -164,10 +187,87 @@ def summarize(rows, conds):
              f"; dropped {dropped_good}/{good} good, kept {kept_bad} bad")
 
 
+SETUPS = {"same": "before (same-data auditor, demo)", "fresh": "after (fresh-data auditor, ours)"}
+
+
+def agent_stats(folder, role):
+    """Cost, time and model of one agent, from the result event in its session log."""
+    path = folder / role / "session_log.jsonl"
+    events = []
+    for line in (path.read_text(encoding="utf-8").splitlines() if path.exists() else []):
+        try:
+            events.append(json.loads(line))
+        except json.JSONDecodeError:
+            pass
+    result = next((e for e in reversed(events) if e.get("type") == "result"), {})
+    init = next((e for e in events if e.get("type") == "system" and e.get("model")), {})
+    return {"run": folder.name, "agent": role, "model": init.get("model", "?"),
+            "cost_usd": round(result.get("total_cost_usd") or 0, 4),
+            "minutes": round((result.get("duration_ms") or 0) / 60000, 2),
+            "turns": result.get("num_turns", ""), "status": result.get("subtype", "missing")}
+
+
+def run_summary(folders, all_rows):
+    """One line per run and setup (before = analyst + same-data auditor,
+    after = analyst + fresh-data auditor): insights per run, share that hold up, cost."""
+    costs, summary = [], []
+    for f in folders:
+        stats = {role: agent_stats(f, role) for role in ["analyst", "auditor_same", "auditor_fresh"]
+                 if (f / role).exists()}
+        costs += stats.values()
+        rows = [r for r in all_rows if r["run"] == f.name]
+        reported = [r for r in rows if "r" not in r["#"]]
+        for cond in ["same", "fresh"]:
+            if f"auditor_{cond}" not in stats:
+                continue
+            final = final_list(rows, cond)
+            held = sum(r["holds up"] == "yes" for r in final)
+            agents = [stats["analyst"], stats[f"auditor_{cond}"]]
+            summary.append({
+                "run": f.name, "data": condition(run_sample(f)), "setup": SETUPS[cond],
+                "analyst insights": len(reported),
+                "dropped": sum(r[cond] == "drop" for r in reported),
+                "insights passed on": len(final),
+                "hold up": held,
+                "share hold up": round(held / len(final), 3) if final else float("nan"),
+                "cost_usd": round(sum(s["cost_usd"] for s in agents), 4),
+                "minutes": round(sum(s["minutes"] for s in agents), 2)})
+    return pd.DataFrame(summary), pd.DataFrame(costs)
+
+
+def print_run_summary(summary, costs):
+    print(f"\n=== Per-run summary: before vs after (cost = analyst + that auditor)")
+    show = summary.copy()
+    show["share hold up"] = show["share hold up"].map(lambda x: f"{x:.0%}" if x == x else "-")
+    show["cost_usd"] = show["cost_usd"].map(lambda x: f"${x:.3f}")
+    print(show.to_string(index=False))
+
+    print("\n=== Mean per run, by data condition and setup")
+    g = summary.groupby(["data", "setup"])
+    mean = pd.DataFrame({
+        "runs": g.size(),
+        "insights passed on": g["insights passed on"].mean().round(1),
+        "hold up": g["hold up"].mean().round(1),
+        "share hold up (pooled)": (g["hold up"].sum() / g["insights passed on"].sum())
+                                  .map(lambda x: f"{x:.0%}"),
+        "cost per run": g["cost_usd"].mean().map(lambda x: f"${x:.3f}"),
+        "minutes per run": g["minutes"].mean().round(1)})
+    print(mean.to_string())
+    print(f"\nTotal spent on all {costs['run'].nunique()} runs ({len(costs)} agent sessions): "
+          f"${costs['cost_usd'].sum():.3f}, models: {', '.join(sorted(costs['model'].unique()))}")
+
+
 def main():
-    a, b = explore_parts()
     holdout = pd.read_csv(PROCESSED / "holdout.csv")
-    data = {"part A": a, "part B": b, "holdout": holdout}
+    datasets = {}
+
+    def data_for(folder):
+        sample = run_sample(folder)
+        if sample not in datasets:
+            a, b = explore_parts(sample)
+            datasets[sample] = {"part A": a, "part B": b, "holdout": holdout}
+        return datasets[sample]
+
     folders = [Path(p) for p in sys.argv[1:]] or sorted(
         p.parent.parent for p in (HERE / "runs").glob("*/analyst/report.md"))
     if not folders:
@@ -177,11 +277,22 @@ def main():
     pd.set_option("display.max_colwidth", 50)
     all_rows = []
     for f in folders:
-        all_rows += score_run(f, data)
+        all_rows += score_run(f, data_for(f))
     if len(folders) > 1 and all_rows:
-        print(f"=== All {len(folders)} runs pooled")
-        conds = [c for c in CONDITIONS if any(r[c] not in ("-", "") for r in all_rows)]
-        summarize(all_rows, conds)
+        for data_cond in sorted({r["condition"] for r in all_rows}):
+            rows = [r for r in all_rows if r["condition"] == data_cond]
+            n_runs = len({r["run"] for r in rows})
+            print(f"=== {data_cond}: all {n_runs} runs pooled")
+            conds = [c for c in CONDITIONS if any(r[c] not in ("-", "") for r in rows)]
+            summarize(rows, conds)
+            print()
+    if all_rows:
+        summary, costs = run_summary(folders, all_rows)
+        print_run_summary(summary, costs)
+        if not sys.argv[1:]:  # only when scoring every run, so a single-run check doesn't overwrite
+            summary.to_csv(HERE / "runs" / "run_summary.csv", index=False)
+            costs.to_csv(HERE / "runs" / "cost_log.csv", index=False)
+            print("Saved runs/run_summary.csv and runs/cost_log.csv (for the appendix).")
 
 
 if __name__ == "__main__":
