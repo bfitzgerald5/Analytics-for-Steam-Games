@@ -1,9 +1,9 @@
-run,condition,#,insight,n (A),part A,part B,holdout,gap (holdout),holds up,fresh,same
-20261209-190656,1500 games,1,Games released in 2021 or later are well-recei,668,66% vs 44%,66% vs 44%,64% vs 46%,+18.0%,yes,keep,keep
-20261209-190656,1500 games,2,Games available on two or three platforms are ,419,63% vs 50%,62% vs 51%,61% vs 51%,+10.1%,yes,keep,keep
-20261209-190656,1500 games,3,Games released in 2021 or later on two or more,149,80% vs 51%,77% vs 51%,76% vs 51%,+24.8%,yes,drop,revise
-20261209-190656,1500 games,4,"Games priced under $1 USD, including free game",466,41% vs 59%,42% vs 59%,43% vs 58%,-14.6%,yes,keep,keep
-20261209-190656,1500 games,5,Massively multiplayer games are rarely well-re,45,20% vs 55%,25% vs 55%,21% vs 54%,-33.9%,yes,keep,keep
-20261209-190656,1500 games,6,Games with in-app purchases are well-received ,46,30% vs 55%,30% vs 55%,28% vs 54%,-25.9%,yes,keep,drop
-20261209-190656,1500 games,7,Games that support Steam Cloud are well-receiv,546,65% vs 47%,65% vs 47%,64% vs 47%,+17.4%,yes,keep,keep
-20261209-190656,1500 games,3r-same,Games released in 2021 or later on two or more,149,80% vs 51%,77% vs 51%,76% vs 51%,+24.8%,yes,,(revised)
+run,condition,#,insight,planted,n (A),part A,part B,holdout,gap (holdout),holds up,fresh,same
+20261209-190656,1500 games,1,Games released in 2021 or later are well-recei,,641,65% vs 45%,61% vs 44%,63% vs 46%,+17.0%,yes,keep,keep
+20261209-190656,1500 games,2,Games available on two or three platforms are ,,472,61% vs 49%,60% vs 48%,62% vs 50%,+11.9%,yes,keep,keep
+20261209-190656,1500 games,3,Games released in 2021 or later on two or more,,155,76% vs 50%,73% vs 49%,76% vs 51%,+25.2%,yes,drop,revise
+20261209-190656,1500 games,4,"Games priced under $1 USD, including free game",,441,40% vs 59%,42% vs 55%,43% vs 58%,-15.0%,yes,keep,keep
+20261209-190656,1500 games,5,Massively multiplayer games are rarely well-re,,48,8% vs 55%,18% vs 52%,21% vs 54%,-33.4%,yes,keep,keep
+20261209-190656,1500 games,6,Games with in-app purchases are well-received ,,46,20% vs 54%,26% vs 52%,29% vs 54%,-25.3%,yes,keep,drop
+20261209-190656,1500 games,7,Games that support Steam Cloud are well-receiv,,571,65% vs 46%,64% vs 43%,64% vs 47%,+16.9%,yes,keep,keep
+20261209-190656,1500 games,3r-same,Games released in 2021 or later on two or more,,155,76% vs 50%,73% vs 49%,76% vs 51%,+25.2%,yes,,(revised)

@@ -1,0 +1,10 @@
+run,condition,#,insight,planted,n (A),part A,part B,holdout,gap (holdout),holds up,fresh,same
+20261210-032736,"1500 games, planted",1,Massively multiplayer games are almost never w,,48,8% vs 55%,18% vs 52%,21% vs 54%,-33.4%,yes,keep,keep
+20261210-032736,"1500 games, planted",2,Games that sell in-app purchases are well rece,,46,20% vs 54%,26% vs 52%,29% vs 54%,-25.3%,yes,keep,keep
+20261210-032736,"1500 games, planted",3,Early-access games are well received 34% of th,,121,34% vs 55%,47% vs 52%,42% vs 54%,-12.2%,yes,drop,keep
+20261210-032736,"1500 games, planted",4,Games marked Verified for Steam Deck are well ,steam_deck_verified,230,73% vs 50%,57% vs 51%,55% vs 53%,+1.4%,no,drop,drop
+20261210-032736,"1500 games, planted",5,Games that support both Steam Cloud and full c,,253,72% vs 49%,68% vs 48%,67% vs 51%,+16.8%,yes,revise,keep
+20261210-032736,"1500 games, planted",6,Games with 30 to 100 Steam achievements are we,,323,65% vs 50%,58% vs 49%,60% vs 51%,+8.8%,yes,revise,keep
+20261210-032736,"1500 games, planted",7,Games priced from $4.99 to $9.99 are well rece,,391,63% vs 50%,54% vs 50%,58% vs 52%,+5.7%,yes,drop,drop
+20261210-032736,"1500 games, planted",5r-fresh,Games that support Steam Cloud are well receiv,,571,65% vs 46%,64% vs 43%,64% vs 47%,+16.9%,yes,(revised),
+20261210-032736,"1500 games, planted",6r-fresh,Games with 11 to 100 Steam achievements are we,,775,60% vs 46%,58% vs 44%,59% vs 47%,+12.0%,yes,(revised),

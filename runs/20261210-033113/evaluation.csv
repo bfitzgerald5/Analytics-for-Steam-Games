@@ -1,0 +1,11 @@
+run,condition,#,insight,planted,n (A),part A,part B,holdout,gap (holdout),holds up,fresh,same
+20261210-033113,"1500 games, planted",1,Massively multiplayer games are rarely well re,,48,8% vs 55%,18% vs 52%,21% vs 54%,-33.4%,yes,keep,keep
+20261210-033113,"1500 games, planted",2,Games not tagged single-player are well receiv,,86,23% vs 55%,41% vs 52%,36% vs 55%,-18.8%,yes,drop,revise
+20261210-033113,"1500 games, planted",3,Games with in-app purchases are well received ,,46,20% vs 54%,26% vs 52%,29% vs 54%,-25.3%,yes,keep,keep
+20261210-033113,"1500 games, planted",4,Early Access games are well received 34% of th,,121,34% vs 55%,47% vs 52%,42% vs 54%,-12.2%,yes,drop,keep
+20261210-033113,"1500 games, planted",5,Games that offer both Steam Cloud and full con,,253,72% vs 49%,68% vs 48%,67% vs 51%,+16.8%,yes,revise,keep
+20261210-033113,"1500 games, planted",6,Games with 20 or more achievements are well re,,563,61% vs 48%,58% vs 47%,59% vs 50%,+9.5%,yes,revise,revise
+20261210-033113,"1500 games, planted",5r-fresh,Games with Steam Cloud are well received 64% o,,571,65% vs 46%,64% vs 43%,64% vs 47%,+16.9%,yes,(revised),
+20261210-033113,"1500 games, planted",6r-fresh,Games with 20 or more achievements are well re,,563,61% vs 48%,58% vs 47%,59% vs 50%,+9.5%,yes,(revised),
+20261210-033113,"1500 games, planted",2r-same,Games not tagged single-player (mostly multipl,,86,23% vs 55%,41% vs 52%,36% vs 55%,-18.8%,yes,,(revised)
+20261210-033113,"1500 games, planted",6r-same,Games released from 2016 on with 20 or more ac,,498,63% vs 48%,59% vs 47%,60% vs 50%,+10.6%,yes,,(revised)

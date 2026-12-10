@@ -1,0 +1,9 @@
+run,condition,#,insight,planted,n (A),part A,part B,holdout,gap (holdout),holds up,fresh,same
+20261210-032037,"1500 games, planted",1,Single-player games are much more likely to be,,1414,55% vs 23%,52% vs 41%,55% vs 36%,+18.8%,yes,drop,keep
+20261210-032037,"1500 games, planted",2,Massively multiplayer genre games are rarely w,,48,8% vs 55%,18% vs 52%,21% vs 54%,-33.4%,yes,keep,keep
+20261210-032037,"1500 games, planted",3,Early access games are well received 34% of th,,121,34% vs 55%,47% vs 52%,42% vs 54%,-12.2%,yes,drop,keep
+20261210-032037,"1500 games, planted",4,Games priced from $4.68 up to (not including) ,,295,65% vs 50%,54% vs 51%,59% vs 52%,+6.9%,yes,revise,revise
+20261210-032037,"1500 games, planted",5,Games with full controller support are well re,,434,66% vs 48%,59% vs 48%,64% vs 49%,+14.1%,yes,keep,keep
+20261210-032037,"1500 games, planted",6,Games released in 2023 or later are well recei,,377,68% vs 48%,63% vs 47%,67% vs 49%,+18.2%,yes,keep,drop
+20261210-032037,"1500 games, planted",4r-fresh,"Games priced under $0.74, including free games",,292,41% vs 56%,42% vs 54%,43% vs 56%,-13.6%,yes,(revised),
+20261210-032037,"1500 games, planted",4r-same,Games priced from $4.68 up to (not including) ,,295,65% vs 50%,54% vs 51%,59% vs 52%,+6.9%,yes,,(revised)

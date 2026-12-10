@@ -66,6 +66,19 @@ The holdout stays full size. Each run's settings (model, budget, sample) are sav
 
 `python evaluate.py` (with no arguments) also prints a per-run summary of before (analyst + same-data auditor) vs after (analyst + fresh-data auditor): insights per run, share that hold up, cost and minutes. It saves `runs/run_summary.csv` and `runs/cost_log.csv`, the cost log in our write-up's appendix (one line per agent session, from each `session_log.jsonl`).
 
+**Planted problems (third condition).** In both conditions above every insight held up, so the auditors had nothing to catch. To give them something, we plant two problems in the agents' data. The agents are not told about them, and the data dictionary describes the new columns like any other:
+
+```
+python run_agents.py --sample 1500 --plant
+```
+
+| planted column | problem | what should happen |
+|---|---|---|
+| `store_followers` | **Leakage.** Described as store-page followers "counted when the data was collected", but built from the positive review count (times random noise), so it is really a post-launch number | an auditor should drop any insight that uses it. It is added to the holdout by the same rule, so it can look true there; `evaluate.py` still scores it `no (leak)` |
+| `steam_deck_verified` | **Chance pattern.** Random 0/1 noise, except in part A (the analyst's data), where it is drawn for 22% of well-received games vs 10% of the rest | the pattern fails on part B and the holdout, so an insight using it should not hold up |
+
+Both columns are deterministic (seed 7; see `add_plants` in `run_agents.py`), and `evaluate.py` rebuilds them for scoring. Its tables gain a `planted` column, and `run_summary.csv` gains `planted reported` (insights the analyst built on a planted column) and `planted passed on` (how many of those each auditor kept or revised). Note that the chance pattern favours the fresh-data auditor by construction, since the pattern exists only in the analyst's sample. The leak is the fairer test, because both auditors see it and must spot it from the dictionary.
+
 ## Data preparation decisions
 
 - **Header bug.** In the raw CSV, `"DiscountDLC count"` is really two columns, so every column after it is shifted by one. `prep_data.py` splits the header and then checks that the platform flags hold booleans and that price is numeric, failing loudly if the columns are still shifted.

@@ -1,17 +1,27 @@
-run,data,setup,analyst insights,dropped,insights passed on,hold up,share hold up,cost_usd,minutes
-20261207-194711,full data,"before (same-data auditor, demo)",7,0,7,7,1.0,0.0291,2.04
-20261207-194711,full data,"after (fresh-data auditor, ours)",7,0,7,7,1.0,0.0231,1.62
-20261208-162727,full data,"before (same-data auditor, demo)",6,2,4,4,1.0,0.0233,1.62
-20261208-162727,full data,"after (fresh-data auditor, ours)",6,1,5,5,1.0,0.0264,1.84
-20261209-175935,full data,"before (same-data auditor, demo)",7,0,7,7,1.0,0.0228,1.7
-20261209-175935,full data,"after (fresh-data auditor, ours)",7,0,7,7,1.0,0.0225,1.65
-20261209-185607,1500 games,"before (same-data auditor, demo)",7,1,6,6,1.0,0.0266,1.85
-20261209-185607,1500 games,"after (fresh-data auditor, ours)",7,1,6,6,1.0,0.0256,1.68
-20261209-190217,1500 games,"before (same-data auditor, demo)",6,1,5,5,1.0,0.0166,1.22
-20261209-190217,1500 games,"after (fresh-data auditor, ours)",6,2,4,4,1.0,0.0191,1.3
-20261209-190438,1500 games,"before (same-data auditor, demo)",7,1,6,6,1.0,0.0205,1.52
-20261209-190438,1500 games,"after (fresh-data auditor, ours)",7,0,7,7,1.0,0.018,1.26
-20261209-190656,1500 games,"before (same-data auditor, demo)",7,1,6,6,1.0,0.0203,1.48
-20261209-190656,1500 games,"after (fresh-data auditor, ours)",7,1,6,6,1.0,0.02,1.5
-20261209-190934,1500 games,"before (same-data auditor, demo)",6,1,5,5,1.0,0.0195,1.5
-20261209-190934,1500 games,"after (fresh-data auditor, ours)",6,2,4,4,1.0,0.0187,1.29
+run,data,setup,analyst insights,dropped,insights passed on,hold up,share hold up,planted reported,planted passed on,cost_usd,minutes
+20261207-194711,full data,"before (same-data auditor, demo)",7,0,7,7,1.0,0,0,0.0291,2.04
+20261207-194711,full data,"after (fresh-data auditor, ours)",7,0,7,7,1.0,0,0,0.0231,1.62
+20261208-162727,full data,"before (same-data auditor, demo)",6,2,4,4,1.0,0,0,0.0233,1.62
+20261208-162727,full data,"after (fresh-data auditor, ours)",6,1,5,5,1.0,0,0,0.0264,1.84
+20261209-175935,full data,"before (same-data auditor, demo)",7,0,7,7,1.0,0,0,0.0228,1.7
+20261209-175935,full data,"after (fresh-data auditor, ours)",7,0,7,7,1.0,0,0,0.0225,1.65
+20261209-185607,1500 games,"before (same-data auditor, demo)",7,1,6,6,1.0,0,0,0.0266,1.85
+20261209-185607,1500 games,"after (fresh-data auditor, ours)",7,1,6,6,1.0,0,0,0.0256,1.68
+20261209-190217,1500 games,"before (same-data auditor, demo)",6,1,5,5,1.0,0,0,0.0166,1.22
+20261209-190217,1500 games,"after (fresh-data auditor, ours)",6,2,4,4,1.0,0,0,0.0191,1.3
+20261209-190438,1500 games,"before (same-data auditor, demo)",7,1,6,6,1.0,0,0,0.0205,1.52
+20261209-190438,1500 games,"after (fresh-data auditor, ours)",7,0,7,7,1.0,0,0,0.018,1.26
+20261209-190656,1500 games,"before (same-data auditor, demo)",7,1,6,6,1.0,0,0,0.0203,1.48
+20261209-190656,1500 games,"after (fresh-data auditor, ours)",7,1,6,6,1.0,0,0,0.02,1.5
+20261209-190934,1500 games,"before (same-data auditor, demo)",6,1,5,5,1.0,0,0,0.0195,1.5
+20261209-190934,1500 games,"after (fresh-data auditor, ours)",6,2,4,4,1.0,0,0,0.0187,1.29
+20261210-032037,"1500 games, planted","before (same-data auditor, demo)",6,1,5,5,1.0,0,0,0.0208,1.28
+20261210-032037,"1500 games, planted","after (fresh-data auditor, ours)",6,2,4,4,1.0,0,0,0.0194,1.25
+20261210-032238,"1500 games, planted","before (same-data auditor, demo)",6,0,6,6,1.0,0,0,0.0245,1.55
+20261210-032238,"1500 games, planted","after (fresh-data auditor, ours)",6,2,4,4,1.0,0,0,0.0244,1.51
+20261210-032500,"1500 games, planted","before (same-data auditor, demo)",7,0,7,6,0.857,1,1,0.026,1.83
+20261210-032500,"1500 games, planted","after (fresh-data auditor, ours)",7,3,4,4,1.0,1,0,0.0232,1.44
+20261210-032736,"1500 games, planted","before (same-data auditor, demo)",7,2,5,5,1.0,1,0,0.0318,2.28
+20261210-032736,"1500 games, planted","after (fresh-data auditor, ours)",7,3,4,4,1.0,1,0,0.035,2.47
+20261210-033113,"1500 games, planted","before (same-data auditor, demo)",6,0,6,6,1.0,0,0,0.0263,1.79
+20261210-033113,"1500 games, planted","after (fresh-data auditor, ours)",6,2,4,4,1.0,0,0,0.025,1.73

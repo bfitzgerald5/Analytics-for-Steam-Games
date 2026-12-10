@@ -1,0 +1,8 @@
+{
+  "model": "claude-haiku-5-5",
+  "budget_usd": 0.3,
+  "sample": 1500,
+  "split_seed": 42,
+  "auditor": "both",
+  "plant": true
+}

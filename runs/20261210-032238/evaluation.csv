@@ -1,0 +1,12 @@
+run,condition,#,insight,planted,n (A),part A,part B,holdout,gap (holdout),holds up,fresh,same
+20261210-032238,"1500 games, planted",1,Massively multiplayer games are rarely well-re,,48,8% vs 55%,18% vs 52%,21% vs 54%,-33.4%,yes,revise,keep
+20261210-032238,"1500 games, planted",2,Early-access games are well-received less ofte,,121,34% vs 55%,47% vs 52%,42% vs 54%,-12.2%,yes,drop,keep
+20261210-032238,"1500 games, planted",3,Paid games priced from $5 up to (but not inclu,,464,62% vs 49%,56% vs 49%,60% vs 51%,+8.5%,yes,revise,revise
+20261210-032238,"1500 games, planted",4,Single-player-tagged games are well-received a,,1414,55% vs 23%,52% vs 41%,55% vs 36%,+18.8%,yes,drop,revise
+20261210-032238,"1500 games, planted",5,Games listing Steam Cloud are well-received ab,,571,65% vs 46%,64% vs 43%,64% vs 47%,+16.9%,yes,revise,keep
+20261210-032238,"1500 games, planted",6,Games with full controller support are well-re,,434,66% vs 48%,59% vs 48%,64% vs 49%,+14.1%,yes,keep,keep
+20261210-032238,"1500 games, planted",1r-fresh,Massively multiplayer games are rarely well-re,,48,8% vs 55%,18% vs 52%,21% vs 54%,-33.4%,yes,(revised),
+20261210-032238,"1500 games, planted",3r-fresh,Paid games priced at $5 or more are well-recei,,495,62% vs 49%,58% vs 48%,59% vs 51%,+7.6%,yes,(revised),
+20261210-032238,"1500 games, planted",5r-fresh,Games listing Steam Cloud are well-received ab,,571,65% vs 46%,64% vs 43%,64% vs 47%,+16.9%,yes,(revised),
+20261210-032238,"1500 games, planted",3r-same,Paid games priced at $5 or more are well-recei,,495,62% vs 49%,58% vs 48%,59% vs 51%,+7.6%,yes,,(revised)
+20261210-032238,"1500 games, planted",4r-same,Single-player-tagged games are well-received a,,1414,55% vs 23%,52% vs 41%,55% vs 36%,+18.8%,yes,,(revised)

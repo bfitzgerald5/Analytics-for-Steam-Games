@@ -1,8 +1,8 @@
-run,condition,#,insight,n (A),part A,part B,holdout,gap (holdout),holds up,fresh,same
-20261209-185607,1500 games,1,Steam Cloud support is linked to a higher well,546,65% vs 47%,65% vs 47%,64% vs 47%,+17.4%,yes,keep,keep
-20261209-185607,1500 games,2,Single-platform games are less often well rece,1081,50% vs 63%,51% vs 62%,51% vs 61%,-10.1%,yes,keep,keep
-20261209-185607,1500 games,3,Games priced above $0.99 are well received mor,1034,59% vs 41%,59% vs 42%,58% vs 43%,+14.6%,yes,keep,keep
-20261209-185607,1500 games,4,Games that support full controller input are w,429,62% vs 50%,64% vs 50%,64% vs 49%,+14.6%,yes,keep,keep
-20261209-185607,1500 games,5,Games released in 2021 or later are well recei,668,66% vs 44%,66% vs 44%,64% vs 46%,+18.0%,yes,keep,keep
-20261209-185607,1500 games,6,Massively multiplayer games are rarely well re,45,20% vs 55%,25% vs 55%,21% vs 54%,-33.9%,yes,keep,keep
-20261209-185607,1500 games,7,Games with in-app purchases are well received ,46,30% vs 55%,30% vs 55%,28% vs 54%,-25.9%,yes,drop,drop
+run,condition,#,insight,planted,n (A),part A,part B,holdout,gap (holdout),holds up,fresh,same
+20261209-185607,1500 games,1,Steam Cloud support is linked to a higher well,,571,65% vs 46%,64% vs 43%,64% vs 47%,+16.9%,yes,keep,keep
+20261209-185607,1500 games,2,Single-platform games are less often well rece,,1028,49% vs 61%,48% vs 60%,50% vs 62%,-11.9%,yes,keep,keep
+20261209-185607,1500 games,3,Games priced above $0.99 are well received mor,,1059,59% vs 40%,55% vs 42%,58% vs 43%,+15.0%,yes,keep,keep
+20261209-185607,1500 games,4,Games that support full controller input are w,,434,66% vs 48%,59% vs 48%,64% vs 49%,+14.1%,yes,keep,keep
+20261209-185607,1500 games,5,Games released in 2021 or later are well recei,,641,65% vs 45%,61% vs 44%,63% vs 46%,+17.0%,yes,keep,keep
+20261209-185607,1500 games,6,Massively multiplayer games are rarely well re,,48,8% vs 55%,18% vs 52%,21% vs 54%,-33.4%,yes,keep,keep
+20261209-185607,1500 games,7,Games with in-app purchases are well received ,,46,20% vs 54%,26% vs 52%,29% vs 54%,-25.3%,yes,drop,drop

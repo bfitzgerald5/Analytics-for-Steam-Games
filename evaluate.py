@@ -46,13 +46,15 @@ from pathlib import Path
 
 import pandas as pd
 
-from run_agents import PROCESSED, explore_parts
+from run_agents import PLANTED, PROCESSED, add_plants, explore_parts
 
 HERE = Path(__file__).parent
 OUTCOME = "well_received"
 MIN_GAP = 0.03
 MIN_N = 30
 FORBIDDEN = {"well_received", "positive_ratio", "n_reviews", "app_id", "name"}
+# Planted leak: built from review counts, so it is outcome data in disguise (see run_agents.py)
+LEAKY = FORBIDDEN | {"store_followers"}
 CONDITIONS = ["fresh", "same"]
 OPS = {"==": lambda s, v: s == v, "!=": lambda s, v: s != v, "<": lambda s, v: s < v,
        "<=": lambda s, v: s <= v, ">": lambda s, v: s > v, ">=": lambda s, v: s >= v,
@@ -98,7 +100,8 @@ def check(insight, data):
     """data: {'part A': df, 'part B': df, 'holdout': df}."""
     group = insight.get("group") or []
     cols = {c[0] for c in group if isinstance(c, (list, tuple)) and c}
-    row = {"insight": (insight.get("statement") or "")[:46] + (" !" if cols & FORBIDDEN else "")}
+    row = {"insight": (insight.get("statement") or "")[:46] + (" !" if cols & LEAKY else ""),
+           "planted": ",".join(sorted(cols & set(PLANTED)))}
     masks = {k: in_group(d, group) for k, d in data.items()}
     if not group or any(m is None for m in masks.values()):
         return {**row, "n (A)": "", "part A": "can't check", "part B": "", "holdout": "",
@@ -112,23 +115,35 @@ def check(insight, data):
     return {**row, "n (A)": na, "part A": fmt("part A"), "part B": fmt("part B"),
             "holdout": fmt("holdout"),
             "gap (holdout)": f"{ph - qh:+.1%}" if nh else "",
-            "holds up": "no (leak)" if cols & FORBIDDEN
+            "holds up": "no (leak)" if cols & LEAKY
                         else "yes" if holds_up(nh, ph, mh, qh, sign) else "no"}
+
+
+def settings(folder):
+    path = folder / "settings.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
 
 def run_sample(folder):
     """Games per agent for this run (None = full parts), from settings.json."""
-    path = folder / "settings.json"
-    return json.loads(path.read_text(encoding="utf-8")).get("sample") if path.exists() else None
+    return settings(folder).get("sample")
 
 
-def condition(sample):
-    return f"{sample} games" if sample else "full data"
+def run_plant(folder):
+    return bool(settings(folder).get("plant"))
+
+
+def condition(sample, plant=False):
+    return (f"{sample} games" if sample else "full data") + (", planted" if plant else "")
+
+
+def run_condition(folder):
+    return condition(run_sample(folder), run_plant(folder))
 
 
 def score_run(folder, data):
     analyst = last_json(folder / "analyst" / "report.md").get("insights", [])
-    print(f"=== {folder.name}  ({condition(run_sample(folder))})")
+    print(f"=== {folder.name}  ({run_condition(folder)})")
     if not analyst:
         print("No insights found in analyst/report.md.\n")
         return []
@@ -142,7 +157,7 @@ def score_run(folder, data):
 
     rows = []
     for k, ins in enumerate(analyst, 1):
-        row = {"run": folder.name, "condition": condition(run_sample(folder)), "#": str(k),
+        row = {"run": folder.name, "condition": run_condition(folder), "#": str(k),
                **check(ins, data)}
         for cond in CONDITIONS:
             row[cond] = audits[cond][0].get(k, "-") if cond in audits else "-"
@@ -151,11 +166,13 @@ def score_run(folder, data):
         verdicts, revised = audits[cond]
         for k in range(1, len(analyst) + 1):
             if verdicts.get(k) == "revise" and k in revised:
-                rows.append({"run": folder.name, "condition": condition(run_sample(folder)),
+                rows.append({"run": folder.name, "condition": run_condition(folder),
                              "#": f"{k}r-{cond}", **check(revised[k], data),
                              **{c: ("(revised)" if c == cond else "") for c in CONDITIONS}})
 
     table = pd.DataFrame(rows).drop(columns=["run", "condition"]).astype(object).fillna("")
+    if not table["planted"].any():
+        table = table.drop(columns=["planted"])
     print(table.to_string(index=False))
     pd.DataFrame(rows).to_csv(folder / "evaluation.csv", index=False)
     print()
@@ -185,6 +202,11 @@ def summarize(rows, conds):
         name = "fresh data (ours)" if cond == "fresh" else "same data (demo)"
         line(f"Auditor, {name}", final_list(rows, cond),
              f"; dropped {dropped_good}/{good} good, kept {kept_bad} bad")
+    planted = [r for r in original if r.get("planted")]
+    if planted:
+        passed = {c: sum(bool(r.get("planted")) for r in final_list(rows, c)) for c in conds}
+        print(f"  Planted columns: analyst used them in {len(planted)} insight(s); "
+              + ", ".join(f"{c} auditor passed on {passed[c]}" for c in conds))
 
 
 SETUPS = {"same": "before (same-data auditor, demo)", "fresh": "after (fresh-data auditor, ours)"}
@@ -224,12 +246,14 @@ def run_summary(folders, all_rows):
             held = sum(r["holds up"] == "yes" for r in final)
             agents = [stats["analyst"], stats[f"auditor_{cond}"]]
             summary.append({
-                "run": f.name, "data": condition(run_sample(f)), "setup": SETUPS[cond],
+                "run": f.name, "data": run_condition(f), "setup": SETUPS[cond],
                 "analyst insights": len(reported),
                 "dropped": sum(r[cond] == "drop" for r in reported),
                 "insights passed on": len(final),
                 "hold up": held,
                 "share hold up": round(held / len(final), 3) if final else float("nan"),
+                "planted reported": sum(bool(r.get("planted")) for r in reported),
+                "planted passed on": sum(bool(r.get("planted")) for r in final),
                 "cost_usd": round(sum(s["cost_usd"] for s in agents), 4),
                 "minutes": round(sum(s["minutes"] for s in agents), 2)})
     return pd.DataFrame(summary), pd.DataFrame(costs)
@@ -250,6 +274,8 @@ def print_run_summary(summary, costs):
         "hold up": g["hold up"].mean().round(1),
         "share hold up (pooled)": (g["hold up"].sum() / g["insights passed on"].sum())
                                   .map(lambda x: f"{x:.0%}"),
+        "planted reported": g["planted reported"].sum(),
+        "planted passed on": g["planted passed on"].sum(),
         "cost per run": g["cost_usd"].mean().map(lambda x: f"${x:.3f}"),
         "minutes per run": g["minutes"].mean().round(1)})
     print(mean.to_string())
@@ -262,11 +288,15 @@ def main():
     datasets = {}
 
     def data_for(folder):
-        sample = run_sample(folder)
-        if sample not in datasets:
-            a, b = explore_parts(sample)
-            datasets[sample] = {"part A": a, "part B": b, "holdout": holdout}
-        return datasets[sample]
+        key = run_sample(folder), run_plant(folder)
+        if key not in datasets:
+            a, b = explore_parts(key[0])
+            if key[1]:  # the same planted columns the agents saw, and on the holdout
+                datasets[key] = {"part A": add_plants(a, "A"), "part B": add_plants(b, "B"),
+                                 "holdout": add_plants(holdout, "holdout")}
+            else:
+                datasets[key] = {"part A": a, "part B": b, "holdout": holdout}
+        return datasets[key]
 
     folders = [Path(p) for p in sys.argv[1:]] or sorted(
         p.parent.parent for p in (HERE / "runs").glob("*/analyst/report.md"))

@@ -1,12 +1,12 @@
-run,condition,#,insight,n (A),part A,part B,holdout,gap (holdout),holds up,fresh,same
-20261208-162727,full data,1,Massively multiplayer games are rarely well re,316,20% vs 54%,20% vs 54%,21% vs 54%,-33.9%,yes,keep,keep
-20261208-162727,full data,2,Games that list in-app purchases are much less,361,25% vs 54%,29% vs 54%,28% vs 54%,-25.9%,yes,revise,keep
-20261208-162727,full data,3,Single-player games are well received more oft,10456,54% vs 37%,54% vs 36%,55% vs 34%,+20.9%,yes,revise,drop
-20261208-162727,full data,4,Games released in 2023 or later are well recei,2817,67% vs 49%,66% vs 49%,67% vs 49%,+18.3%,yes,drop,drop
-20261208-162727,full data,5,Games that support full controllers are well r,3195,64% vs 49%,63% vs 49%,64% vs 49%,+14.6%,yes,revise,keep
-20261208-162727,full data,6,Games priced above $2.99 and up to $14.99 are ,4633,61% vs 48%,59% vs 49%,60% vs 49%,+11.1%,yes,revise,revise
-20261208-162727,full data,2r-fresh,Free games with in-app purchases are rarely we,264,21% vs 54%,23% vs 54%,24% vs 54%,-30.7%,yes,(revised),
-20261208-162727,full data,3r-fresh,Single-player games are well received more oft,10456,54% vs 37%,54% vs 36%,55% vs 34%,+20.9%,yes,(revised),
-20261208-162727,full data,5r-fresh,Games that support full controllers are well r,3195,64% vs 49%,63% vs 49%,64% vs 49%,+14.6%,yes,(revised),
-20261208-162727,full data,6r-fresh,Games priced above $2.99 are well received abo,5293,60% vs 48%,59% vs 49%,59% vs 49%,+10.3%,yes,(revised),
-20261208-162727,full data,6r-same,Games priced above $2.99 and up to $14.99 are ,4633,61% vs 48%,59% vs 49%,60% vs 49%,+11.1%,yes,,(revised)
+run,condition,#,insight,planted,n (A),part A,part B,holdout,gap (holdout),holds up,fresh,same
+20261208-162727,full data,1,Massively multiplayer games are rarely well re,,303,19% vs 54%,19% vs 55%,21% vs 54%,-33.4%,yes,keep,keep
+20261208-162727,full data,2,Games that list in-app purchases are much less,,335,26% vs 54%,26% vs 55%,29% vs 54%,-25.3%,yes,revise,keep
+20261208-162727,full data,3,Single-player games are well received more oft,,10465,54% vs 35%,55% vs 34%,55% vs 36%,+18.8%,yes,revise,drop
+20261208-162727,full data,4,Games released in 2023 or later are well recei,,2893,66% vs 49%,68% vs 49%,67% vs 49%,+18.2%,yes,drop,drop
+20261208-162727,full data,5,Games that support full controllers are well r,,3286,63% vs 49%,64% vs 50%,64% vs 49%,+14.1%,yes,revise,keep
+20261208-162727,full data,6,Games priced above $2.99 and up to $14.99 are ,,4639,60% vs 49%,60% vs 49%,60% vs 49%,+10.5%,yes,revise,revise
+20261208-162727,full data,2r-fresh,Free games with in-app purchases are rarely we,,240,22% vs 54%,20% vs 55%,24% vs 54%,-30.4%,yes,(revised),
+20261208-162727,full data,3r-fresh,Single-player games are well received more oft,,10465,54% vs 35%,55% vs 34%,55% vs 36%,+18.8%,yes,(revised),
+20261208-162727,full data,5r-fresh,Games that support full controllers are well r,,3286,63% vs 49%,64% vs 50%,64% vs 49%,+14.1%,yes,(revised),
+20261208-162727,full data,6r-fresh,Games priced above $2.99 are well received abo,,5370,59% vs 48%,59% vs 49%,59% vs 49%,+10.2%,yes,(revised),
+20261208-162727,full data,6r-same,Games priced above $2.99 and up to $14.99 are ,,4639,60% vs 49%,60% vs 49%,60% vs 49%,+10.5%,yes,,(revised)

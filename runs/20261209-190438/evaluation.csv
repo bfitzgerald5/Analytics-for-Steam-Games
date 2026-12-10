@@ -1,12 +1,12 @@
-run,condition,#,insight,n (A),part A,part B,holdout,gap (holdout),holds up,fresh,same
-20261209-190438,1500 games,1,Games that list Steam Cloud support are well-r,546,65% vs 47%,65% vs 47%,64% vs 47%,+17.4%,yes,keep,keep
-20261209-190438,1500 games,2,Free games (price 0) are well-received 43% of ,203,43% vs 56%,46% vs 55%,46% vs 55%,-8.6%,yes,revise,keep
-20261209-190438,1500 games,3,Massively multiplayer games are well-received ,45,20% vs 55%,25% vs 55%,21% vs 54%,-33.9%,yes,keep,keep
-20261209-190438,1500 games,4,Games with in-app purchases are well-received ,46,30% vs 55%,30% vs 55%,28% vs 54%,-25.9%,yes,revise,keep
-20261209-190438,1500 games,5,Games with custom volume controls are well-rec,51,75% vs 53%,77% vs 53%,73% vs 53%,+20.5%,yes,keep,drop
-20261209-190438,1500 games,6,Games available on all three platforms (Window,210,61% vs 53%,60% vs 53%,60% vs 53%,+7.8%,yes,revise,revise
-20261209-190438,1500 games,7,Games released in 2024 or later are well-recei,224,69% vs 51%,72% vs 50%,69% vs 50%,+18.8%,yes,keep,keep
-20261209-190438,1500 games,2r-fresh,Free games are well-received 46% of the time v,203,43% vs 56%,46% vs 55%,46% vs 55%,-8.6%,yes,(revised),
-20261209-190438,1500 games,4r-fresh,Games with in-app purchases are well-received ,46,30% vs 55%,30% vs 55%,28% vs 54%,-25.9%,yes,(revised),
-20261209-190438,1500 games,6r-fresh,Single-platform games are well-received 51% of,1081,50% vs 63%,51% vs 62%,51% vs 61%,-10.1%,yes,(revised),
-20261209-190438,1500 games,6r-same,"Games on two or more platforms (Windows, Mac, ",419,63% vs 50%,62% vs 51%,61% vs 51%,+10.1%,yes,,(revised)
+run,condition,#,insight,planted,n (A),part A,part B,holdout,gap (holdout),holds up,fresh,same
+20261209-190438,1500 games,1,Games that list Steam Cloud support are well-r,,571,65% vs 46%,64% vs 43%,64% vs 47%,+16.9%,yes,keep,keep
+20261209-190438,1500 games,2,Free games (price 0) are well-received 43% of ,,214,46% vs 54%,44% vs 53%,46% vs 55%,-8.9%,yes,revise,keep
+20261209-190438,1500 games,3,Massively multiplayer games are well-received ,,48,8% vs 55%,18% vs 52%,21% vs 54%,-33.4%,yes,keep,keep
+20261209-190438,1500 games,4,Games with in-app purchases are well-received ,,46,20% vs 54%,26% vs 52%,29% vs 54%,-25.3%,yes,revise,keep
+20261209-190438,1500 games,5,Games with custom volume controls are well-rec,,37,78% vs 52%,73% vs 51%,73% vs 53%,+20.1%,yes,keep,drop
+20261209-190438,1500 games,6,Games available on all three platforms (Window,,214,60% vs 52%,60% vs 50%,62% vs 52%,+9.3%,yes,revise,revise
+20261209-190438,1500 games,7,Games released in 2024 or later are well-recei,,247,72% vs 49%,67% vs 48%,69% vs 50%,+18.3%,yes,keep,keep
+20261209-190438,1500 games,2r-fresh,Free games are well-received 46% of the time v,,214,46% vs 54%,44% vs 53%,46% vs 55%,-8.9%,yes,(revised),
+20261209-190438,1500 games,4r-fresh,Games with in-app purchases are well-received ,,46,20% vs 54%,26% vs 52%,29% vs 54%,-25.3%,yes,(revised),
+20261209-190438,1500 games,6r-fresh,Single-platform games are well-received 51% of,,1028,49% vs 61%,48% vs 60%,50% vs 62%,-11.9%,yes,(revised),
+20261209-190438,1500 games,6r-same,"Games on two or more platforms (Windows, Mac, ",,472,61% vs 49%,60% vs 48%,62% vs 50%,+11.9%,yes,,(revised)
